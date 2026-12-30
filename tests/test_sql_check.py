@@ -11,3 +11,7 @@ def test_delete_query():
 
 def test_select_with_spaces():
     assert starts_with_select("   SELECT * FROM orders") is True
+
+
+def test_intentional_failure():
+    assert 1 == 2
