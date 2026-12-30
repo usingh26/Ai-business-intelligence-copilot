@@ -48,8 +48,8 @@ copilot_project/
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd copilot_project
+git clone https://github.com/usingh26/Ai-business-intelligence-copilot.git
+cd Ai-business-intelligence-copilot
 ```
 
 ### 2. Create a virtual environment
@@ -102,8 +102,8 @@ The current SQL check only checks whether a query starts with `SELECT`. It is an
 
 - [x] Initial project structure.
 - [x] Basic SQL check function and unit tests.
-- [ ] Complete Stage 0 documentation.
-- [ ] Configure GitHub Actions CI.
+- [x] Complete Stage 0 documentation.
+- [x] Configure GitHub Actions CI.
 - [ ] Design warehouse tables and relationships.
 - [ ] Build the data catalog.
 - [ ] Implement the AI agent workflow.
