@@ -1,0 +1,93 @@
+tables:
+  - name: orders
+    schema: sales
+    description: Customer orders placed through the business.
+    grain: One row per order.
+    columns:
+      - name: order_id
+        data_type: integer
+        description: Unique identifier of an order.
+        nullable: false
+        is_primary_key: true
+
+      - name: customer_id
+        data_type: integer
+        description: Identifier of the customer who placed the order.
+        nullable: false
+        is_primary_key: false
+
+      - name: order_date
+        data_type: date
+        description: Date when the order was placed.
+        nullable: false
+        is_primary_key: false
+
+      - name: status
+        data_type: varchar
+        description: Current status of the order.
+        nullable: false
+        is_primary_key: false
+
+      - name: discount
+        data_type: decimal
+        description: Discount applied to the order.
+        nullable: true
+        is_primary_key: false
+
+  - name: order_items
+    schema: sales
+    description: Products included in customer orders.
+    grain: One row per product in an order.
+    columns:
+      - name: order_id
+        data_type: integer
+        description: Identifier of the order containing this product.
+        nullable: false
+        is_primary_key: true
+
+      - name: product_id
+        data_type: integer
+        description: Identifier of the product in the order.
+        nullable: false
+        is_primary_key: true
+
+      - name: quantity
+        data_type: integer
+        description: Number of units of the product ordered.
+        nullable: false
+        is_primary_key: false
+
+      - name: unit_price
+        data_type: decimal
+        description: Selling price per unit.
+        nullable: false
+        is_primary_key: false
+
+  - name: products
+    schema: core
+    description: Product information used by the business.
+    grain: One row per product.
+    columns:
+      - name: product_id
+        data_type: integer
+        description: Unique identifier of a product.
+        nullable: false
+        is_primary_key: true
+
+      - name: name
+        data_type: varchar
+        description: Name of the product.
+        nullable: false
+        is_primary_key: false
+
+      - name: category
+        data_type: varchar
+        description: Business category of the product.
+        nullable: false
+        is_primary_key: false
+
+      - name: cost
+        data_type: decimal
+        description: Cost of the product to the business.
+        nullable: false
+        is_primary_key: false

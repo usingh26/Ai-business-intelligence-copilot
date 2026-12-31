@@ -1,0 +1,30 @@
+metrics:
+  - name: total_revenue
+    description: Total revenue generated from all order items.
+    formula: SUM(quantity * unit_price)
+    data_type: decimal
+    format: currency
+
+  - name: total_orders
+    description: Total number of orders placed.
+    formula: COUNT(order_id)
+    data_type: integer
+    format: number
+
+  - name: average_order_value
+    description: Average revenue per order.
+    formula: total_revenue / total_orders
+    data_type: decimal
+    format: currency
+
+  - name: total_quantity_sold
+    description: Total quantity of products sold.
+    formula: SUM(quantity)
+    data_type: integer
+    format: number
+
+  - name: average_product_price
+    description: Average selling price per product item.
+    formula: AVG(unit_price)
+    data_type: decimal
+    format: currency
