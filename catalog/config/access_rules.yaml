@@ -1,0 +1,25 @@
+access_rules:
+  - role: analyst
+    resource: sales.orders
+    permission: read
+    description: Analysts can read order data.
+
+  - role: analyst
+    resource: sales.order_items
+    permission: read
+    description: Analysts can read order item data.
+
+  - role: analyst
+    resource: core.products
+    permission: read
+    description: Analysts can read product data.
+
+  - role: manager
+    resource: "*"
+    permission: read
+    description: Managers can read all catalog resources.
+
+  - role: analyst
+    resource: hr.salaries
+    permission: deny
+    description: Analysts cannot access restricted salary data.

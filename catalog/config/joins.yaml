@@ -1,0 +1,14 @@
+joins:
+  - left_table: sales.orders
+    right_table: sales.order_items
+    left_column: order_id
+    right_column: order_id
+    join_type: one_to_many
+    description: One order can contain multiple order items.
+
+  - left_table: core.products
+    right_table: sales.order_items
+    left_column: product_id
+    right_column: product_id
+    join_type: one_to_many
+    description: One product can appear in multiple order items.
